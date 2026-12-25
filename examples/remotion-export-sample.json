@@ -1,0 +1,35 @@
+{
+  "format": "codenomad-remotion-typography-v1",
+  "exportedAt": "2026-01-01T00:00:00.000Z",
+  "note": "Copy only licensed, verified font binaries into your Remotion project's public/fonts/ directory before rendering. Verify licenses independently.",
+  "brands": {
+    "faraz-studio": {
+      "name": "Faraz Studio",
+      "system": "Cobalt Grid",
+      "palette": {
+        "background": "#F4F6FA",
+        "surface": "#FFFFFF",
+        "text": "#0B1020",
+        "muted": "#525B70",
+        "accent": "#0057FF",
+        "secondaryAccent": "#0B1020"
+      },
+      "fontRoles": {
+        "headline": {
+          "family": "YourLicensedFont-Bold",
+          "publicPath": "fonts/YourLicensedFont-Bold.ttf",
+          "weight": 800,
+          "style": "normal",
+          "numerals": "en"
+        },
+        "body": {
+          "family": "YourLicensedFont-Regular",
+          "publicPath": "fonts/YourLicensedFont-Regular.ttf",
+          "weight": 400,
+          "style": "normal",
+          "numerals": "en"
+        }
+      }
+    }
+  }
+}

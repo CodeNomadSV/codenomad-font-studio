@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "notes": "Fictional demonstration brands bundled with CodeNomad Font Studio. Customize, duplicate, import, or delete any brand directly inside Brand Lab.",
+  "brands": {
+    "kherad-press": {
+      "id": "kherad-press",
+      "name": "Kherad Press",
+      "system": "Editorial Publishing",
+      "positioning": "Independent Persian & English literary journal and essay platform",
+      "palette": {
+        "background": "#F6F1E7",
+        "surface": "#FFFFFF",
+        "text": "#1D1B18",
+        "muted": "#666057",
+        "accent": "#9A3B26",
+        "secondaryAccent": "#2C423F"
+      },
+      "roles": {
+        "primary": { "family": "", "relativePath": "", "weight": 500, "style": "normal", "numerals": "fa", "notes": "Assign your preferred Persian editorial font" },
+        "secondary": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "fa", "notes": "Optional Latin serif or sans pairing" },
+        "headline": { "family": "", "relativePath": "", "weight": 700, "style": "normal", "numerals": "fa", "notes": "Article and chapter titles" },
+        "body": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "fa", "notes": "Comfortable long-form reading text" },
+        "subtitle": { "family": "", "relativePath": "", "weight": 500, "style": "normal", "numerals": "fa", "notes": "Byline and caption lines" },
+        "numerical": { "family": "", "relativePath": "", "weight": 600, "style": "normal", "numerals": "fa", "notes": "Issue numbers and footnotes" }
+      },
+      "previewSample": {
+        "headline": "هنر خواندن در عصر شتاب",
+        "body": "متن خوب، فاصله‌گذاری دقیق و انتخاب آگاهانه حروف، آرامش را به صفحه بازمی‌گرداند.",
+        "subtitle": "شماره ۰۴ · فصلنامه اندیشه و طراحی",
+        "numerical": "شماره ۰۴ · صفحه ۱۲۸ — ۲۰۲۵"
+      }
+    },
+    "sadaf-color": {
+      "id": "sadaf-color",
+      "name": "Sadaf Color",
+      "system": "Color Lab",
+      "positioning": "Chromatic theory, pigment studies, and visual craft education",
+      "palette": {
+        "background": "#1B1B19",
+        "surface": "#252521",
+        "text": "#F5F1E8",
+        "muted": "#A9A59B",
+        "accent": "#E66A4E",
+        "secondaryAccent": "#3A7CA5"
+      },
+      "roles": {
+        "primary": { "family": "", "relativePath": "", "weight": 500, "style": "normal", "numerals": "fa", "notes": "Balanced geometric Persian sans" },
+        "secondary": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "en", "notes": "Clean technical pairing for color labels" },
+        "headline": { "family": "", "relativePath": "", "weight": 700, "style": "normal", "numerals": "fa", "notes": "Clear module title" },
+        "body": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "fa", "notes": "Concise color mixing notes" },
+        "subtitle": { "family": "", "relativePath": "", "weight": 500, "style": "normal", "numerals": "en", "notes": "Swatch names and ratios" },
+        "numerical": { "family": "", "relativePath": "", "weight": 600, "style": "normal", "numerals": "en", "notes": "HEX / RGB values with tabular digits" }
+      },
+      "previewSample": {
+        "headline": "هنر ترکیب رنگ‌ها",
+        "body": "افزودن خاکستری یا رنگ مکمل، اشباع رنگ را آرام و متعادل می‌کند.",
+        "subtitle": "Muted Mix · #E66A4E + #999899",
+        "numerical": "#E66A4E · RGB(230, 106, 78) · ۲۵٪"
+      }
+    },
+    "rahnavard-data": {
+      "id": "rahnavard-data",
+      "name": "Rahnavard Data",
+      "system": "Research Briefing",
+      "positioning": "Documentary economics, public statistics, and structured briefings",
+      "palette": {
+        "background": "#F4EFE6",
+        "surface": "#EAE3D6",
+        "text": "#1E2126",
+        "muted": "#5C616B",
+        "accent": "#D95D24",
+        "secondaryAccent": "#14263D"
+      },
+      "roles": {
+        "primary": { "family": "", "relativePath": "", "weight": 500, "style": "normal", "numerals": "fa", "notes": "Authoritative newsprint-friendly sans" },
+        "secondary": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "fa", "notes": "Source attribution & notes" },
+        "headline": { "family": "", "relativePath": "", "weight": 800, "style": "normal", "numerals": "fa", "notes": "High-impact data headline" },
+        "body": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "fa", "notes": "Analytical commentary" },
+        "subtitle": { "family": "", "relativePath": "", "weight": 600, "style": "normal", "numerals": "fa", "notes": "Citation pill labels" },
+        "numerical": { "family": "", "relativePath": "", "weight": 700, "style": "normal", "numerals": "fa", "notes": "Tabular Persian numerals for charts" }
+      },
+      "previewSample": {
+        "headline": "اقتصاد در نقطه عطف",
+        "body": "رشد ۲۵ درصدی در سال ۲۰۲۶ همراه با تغییر ترکیب سرمایه‌گذاری صنعتی.",
+        "subtitle": "گزارش فرضی · منبع داده نمونه",
+        "numerical": "رشد ۲۵ درصدی در سال ۲۰۲۶ · ۱,۷۰۰,۰۰۰"
+      }
+    },
+    "faraz-studio": {
+      "id": "faraz-studio",
+      "name": "Faraz Studio",
+      "system": "Cobalt Grid",
+      "positioning": "Brand & Growth Studio — Strategy / Identity / Systems",
+      "palette": {
+        "background": "#F4F6FA",
+        "surface": "#FFFFFF",
+        "text": "#0B1020",
+        "muted": "#525B70",
+        "accent": "#0057FF",
+        "secondaryAccent": "#0B1020"
+      },
+      "roles": {
+        "primary": { "family": "", "relativePath": "", "weight": 600, "style": "normal", "numerals": "en", "notes": "Bold Swiss-editorial sans-serif" },
+        "secondary": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "en", "notes": "Clean modular grid metadata" },
+        "headline": { "family": "", "relativePath": "", "weight": 800, "style": "normal", "numerals": "en", "notes": "High-contrast kinetic display" },
+        "body": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "en", "notes": "Asymmetric editorial copy" },
+        "subtitle": { "family": "", "relativePath": "", "weight": 600, "style": "normal", "numerals": "en", "notes": "Slash / divider labels" },
+        "numerical": { "family": "", "relativePath": "", "weight": 700, "style": "normal", "numerals": "en", "notes": "KPI metrics and grid indices" }
+      },
+      "previewSample": {
+        "headline": "استراتژی، هویت و رشد",
+        "body": "طراحی سیستم‌های برند مبتنی بر شبکه سوئیسی، سلسله‌مراتب روشن و داده‌های رشد.",
+        "subtitle": "STRATEGY / IDENTITY / GROWTH",
+        "numerical": "+142% · Q4 / 2026"
+      }
+    },
+    "negar-labs": {
+      "id": "negar-labs",
+      "name": "Negar Labs",
+      "system": "Precision Explainers",
+      "positioning": "Scientific visualization, machine learning, and mathematical storytelling",
+      "palette": {
+        "background": "#17181C",
+        "surface": "#1F2128",
+        "text": "#F1EEE7",
+        "muted": "#A7A9B0",
+        "accent": "#1E6AF7",
+        "secondaryAccent": "#F57A3D"
+      },
+      "roles": {
+        "primary": { "family": "", "relativePath": "", "weight": 500, "style": "normal", "numerals": "en", "notes": "Crisp technical Persian/Latin UI sans" },
+        "secondary": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "en", "notes": "Secondary annotations" },
+        "headline": { "family": "", "relativePath": "", "weight": 700, "style": "normal", "numerals": "en", "notes": "Structured technical title" },
+        "body": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "en", "notes": "Clear algorithmic explanation" },
+        "subtitle": { "family": "", "relativePath": "", "weight": 500, "style": "normal", "numerals": "en", "notes": "Step labels and axis titles" },
+        "numerical": { "family": "", "relativePath": "", "weight": 600, "style": "normal", "numerals": "en", "notes": "Monospace for formulas & vectors" }
+      },
+      "previewSample": {
+        "headline": "هوش مصنوعی چگونه یاد می‌گیرد؟",
+        "body": "یادگیری ماشین و شبکه‌های عصبی با تنظیم وزن‌ها خطای پیش‌بینی را کاهش می‌دهند.",
+        "subtitle": "Forward Pass · a = σ(Wx + b) · Layer 02",
+        "numerical": "0.82 · 0.95 · 72.4% · a = σ(Wx + b)"
+      }
+    },
+    "dastan-works": {
+      "id": "dastan-works",
+      "name": "Dastan Works",
+      "system": "Narrative Lab",
+      "positioning": "Screenwriting, storytelling arcs, and expressive collage video essays",
+      "palette": {
+        "background": "#F5F0E7",
+        "surface": "#E6D9C4",
+        "text": "#242621",
+        "muted": "#5E5D55",
+        "accent": "#E97824",
+        "secondaryAccent": "#71846A"
+      },
+      "roles": {
+        "primary": { "family": "", "relativePath": "", "weight": 500, "style": "normal", "numerals": "fa", "notes": "Warm readable Persian narrative font" },
+        "secondary": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "fa", "notes": "Supporting annotation voice" },
+        "headline": { "family": "", "relativePath": "", "weight": 800, "style": "normal", "numerals": "fa", "notes": "Expressive bold title banners" },
+        "body": { "family": "", "relativePath": "", "weight": 400, "style": "normal", "numerals": "fa", "notes": "Story beats and dialogue notes" },
+        "subtitle": { "family": "", "relativePath": "", "weight": 700, "style": "normal", "numerals": "fa", "notes": "Sticker & caption overlays" },
+        "numerical": { "family": "", "relativePath": "", "weight": 700, "style": "normal", "numerals": "fa", "notes": "Act & scene numbering" }
+      },
+      "previewSample": {
+        "headline": "هر داستان از یک کشمکش آغاز می‌شود.",
+        "body": "از ایده تا اجرا: ریتم روایت زمانی شکل می‌گیرد که انتخاب‌ها پیامد واقعی داشته باشند.",
+        "subtitle": "نکته داستان‌نویسی · پرده دوم",
+        "numerical": "پرده ۰۱ · ۰۲ · ۰۳ — ۲:۱۵"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[project]
+name = "codenomad-font-studio-scanner"
+version = "0.1.0"
+description = "Read-only FontTools metadata, coverage, duplicate, and license-metadata scanner for CodeNomad Font Studio."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "fonttools[woff]>=4.50.0,<5.0.0",
+]

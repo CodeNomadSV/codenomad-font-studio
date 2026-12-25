@@ -1,0 +1,39 @@
+{
+  "name": "codenomad-font-studio",
+  "version": "0.1.0",
+  "description": "Local-first font management and brand typography studio with Persian, Arabic, RTL shaping QA, and optional Remotion export.",
+  "license": "MIT",
+  "author": "CodeNomad",
+  "type": "module",
+  "private": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "scan": "node scripts/run-inventory.mjs",
+    "test": "node tests/smoke-test.mjs",
+    "audit:privacy": "node scripts/privacy-audit.mjs",
+    "check": "node --check scripts/server.mjs && node --check scripts/run-inventory.mjs && node --check scripts/privacy-audit.mjs && node --check app/app.js && node --check tests/smoke-test.mjs"
+  },
+  "keywords": [
+    "fonts",
+    "typography",
+    "persian",
+    "arabic",
+    "rtl",
+    "fonttools",
+    "local-first",
+    "offline",
+    "brand-design",
+    "remotion"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodeNomadSV/codenomad-font-studio.git"
+  },
+  "homepage": "https://github.com/CodeNomadSV/codenomad-font-studio#readme",
+  "bugs": {
+    "url": "https://github.com/CodeNomadSV/codenomad-font-studio/issues"
+  }
+}

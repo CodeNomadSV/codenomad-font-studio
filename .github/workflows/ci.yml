@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Create Python venv and install FontTools
+        shell: bash
+        run: |
+          python -m venv .venv
+          if [ -f ".venv/Scripts/python.exe" ]; then
+            .venv/Scripts/python.exe -m pip install -r requirements.txt
+          else
+            .venv/bin/python -m pip install -r requirements.txt
+          fi
+
+      - name: Syntax check JavaScript
+        run: npm run check
+
+      - name: Run smoke & security tests
+        run: npm test
+
+      - name: Run privacy & release audit
+        run: npm run audit:privacy

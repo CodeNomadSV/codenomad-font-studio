@@ -1,0 +1,44 @@
+# Python virtual environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Local user data, imported fonts, and generated reports (NEVER commit!)
+data/
+*.local.json
+*.local.txt
+
+# Keep sample-fonts README, ignore any locally dropped font binaries
+sample-fonts/*
+!sample-fonts/README.md
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary outputs & logs
+tmp/
+temp/
+*.log
+coverage/

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeNomad Font Studio — Local-First Typography Lab</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-lockup">
+      <span class="blue-bar"></span>
+      <span class="brand-title">CODENOMAD <span class="slash">/</span> FONT STUDIO</span>
+      <span class="badge badge-local">v0.1.0 · LOCAL-FIRST</span>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="catalog" role="tab">Catalog</button>
+      <button class="tab" data-tab="compare" role="tab">Compare <span id="compare-count" class="count-pill">0</span></button>
+      <button class="tab" data-tab="brands" role="tab">Brand Lab</button>
+      <button class="tab" data-tab="import" role="tab">Import / Scan</button>
+      <button class="tab" data-tab="reports" role="tab">Reports</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="dropdown">
+        <button id="export-btn" class="btn btn-secondary">Export / Backup ▾</button>
+        <div id="export-menu" class="dropdown-menu hidden">
+          <a href="/api/export/inventory-json">Inventory JSON</a>
+          <a href="/api/export/inventory-csv">Inventory CSV</a>
+          <a href="/api/export/duplicates-json">Duplicates JSON</a>
+          <a href="/api/export/classification-json">Classification JSON</a>
+          <hr />
+          <a href="/api/export/brands-json">Brands JSON</a>
+          <a href="/api/export/brands-md">Brands Report (MD)</a>
+          <a href="/api/export/remotion-config">Optional Remotion Config (JSON)</a>
+          <hr />
+          <a href="/api/backup">Download Full Backup (JSON)</a>
+          <button id="restore-trigger-btn" class="menu-btn">Restore Backup (JSON)…</button>
+        </div>
+      </div>
+      <input id="restore-file-input" type="file" accept=".json,application/json" class="hidden" />
+      <button id="theme-toggle" class="btn btn-secondary">Light UI</button>
+    </div>
+  </header>
+
+  <section id="onboarding-banner" class="onboarding hidden">
+    <div>
+      <strong>Welcome to CodeNomad Font Studio!</strong>
+      <p>No font binaries are bundled for licensing safety. Start by importing your own licensed <code>.ttf/.otf/.woff/.woff2</code> files, then test Persian/Arabic shaping and assign roles inside <strong>Brand Lab</strong>.</p>
+    </div>
+    <div class="inline-row">
+      <button id="onboarding-import-btn" class="btn btn-primary btn-small">Import Fonts →</button>
+      <button id="onboarding-dismiss-btn" class="btn btn-secondary btn-small">Dismiss</button>
+    </div>
+  </section>
+
+  <section id="stats-strip" class="stats-strip">
+    <span>Loading local workspace…</span>
+  </section>
+
+  <!-- CATALOG -->
+  <main id="tab-catalog" class="tab-panel active">
+    <aside class="sidebar">
+      <div class="panel-group">
+        <label class="group-label" for="search-input">Search Fonts</label>
+        <input id="search-input" type="search" placeholder="Family, PostScript, filename…" />
+      </div>
+
+      <div class="panel-group">
+        <label class="group-label">Category</label>
+        <div id="category-pills" class="pill-list"></div>
+      </div>
+
+      <div class="panel-group">
+        <label class="group-label" for="weight-filter">Weight</label>
+        <select id="weight-filter">
+          <option value="all">All weights</option>
+          <option value="100">100 · Thin</option>
+          <option value="200">200 · ExtraLight</option>
+          <option value="300">300 · Light</option>
+          <option value="400">400 · Regular</option>
+          <option value="500">500 · Medium</option>
+          <option value="600">600 · SemiBold</option>
+          <option value="700">700 · Bold</option>
+          <option value="800">800 · ExtraBold</option>
+          <option value="900">900 · Black</option>
+        </select>
+      </div>
+
+      <div class="panel-group">
+        <label class="group-label" for="license-filter">License Metadata</label>
+        <select id="license-filter">
+          <option value="all">All statuses</option>
+          <option value="open-notice">Open-license notice found</option>
+          <option value="unknown">Unknown</option>
+          <option value="restricted">Restricted / Demo</option>
+        </select>
+      </div>
+
+      <div class="panel-group">
+        <label class="group-label">Coverage &amp; Flags</label>
+        <label class="chk"><input type="checkbox" id="flt-persian" /> Persian complete (پ چ ژ گ ک ی)</label>
+        <label class="chk"><input type="checkbox" id="flt-fa-digits" /> Persian numerals (۰–۹)</label>
+        <label class="chk"><input type="checkbox" id="flt-zwnj" /> Has ZWNJ half-space</label>
+        <label class="chk"><input type="checkbox" id="flt-gsub-arab" /> GSUB arab script table</label>
+        <label class="chk"><input type="checkbox" id="flt-latin" /> Latin complete</label>
+        <label class="chk"><input type="checkbox" id="flt-variable" /> Variable fonts only</label>
+        <label class="chk"><input type="checkbox" id="flt-previewable" checked /> Browser previewable only</label>
+        <label class="chk"><input type="checkbox" id="flt-exact-dupe" /> Exact SHA-256 duplicates</label>
+        <label class="chk"><input type="checkbox" id="flt-favorites" /> Favorites only ★</label>
+      </div>
+
+      <div class="panel-group">
+        <label class="group-label" for="shortlist-filter">Shortlist Collection</label>
+        <select id="shortlist-filter"><option value="all">All fonts</option></select>
+        <div class="inline-row">
+          <input id="new-shortlist-name" type="text" placeholder="New shortlist…" />
+          <button id="create-shortlist-btn" class="btn btn-small">+</button>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <label class="group-label">Quick Assign Target</label>
+        <div class="inline-row">
+          <select id="assign-brand-select"></select>
+          <select id="assign-role-select">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+            <option value="headline">headline</option>
+            <option value="body">body</option>
+            <option value="subtitle">subtitle</option>
+            <option value="numerical">numerical</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="reset-filters-btn" class="btn btn-secondary full-w">Reset Filters</button>
+    </aside>
+
+    <section class="catalog-main">
+      <div class="preview-toolbar">
+        <div class="toolbar-row">
+          <select id="sample-preset"></select>
+          <input id="custom-preview-text" type="text" dir="auto" placeholder="Type custom Persian / Arabic / English / mixed text…" />
+          <select id="dir-select">
+            <option value="rtl">RTL</option>
+            <option value="ltr">LTR</option>
+            <option value="auto">Auto</option>
+          </select>
+          <select id="preview-surface"></select>
+        </div>
+        <div class="toolbar-row toolbar-sliders">
+          <label>Size <input id="size-slider" type="range" min="16" max="120" value="38" /> <span id="size-val">38px</span></label>
+          <label>Line Height <input id="lh-slider" type="range" min="0.95" max="2.2" step="0.05" value="1.45" /> <span id="lh-val">1.45</span></label>
+          <label>Mode
+            <select id="preview-role-mode">
+              <option value="single">Single Line</option>
+              <option value="specimen">Headline + Body + Subtitle + Num</option>
+            </select>
+          </label>
+          <div class="view-controls">
+            <label class="chk-inline"><input type="checkbox" id="group-by-family" /> Group by family</label>
+            <button id="view-grid-btn" class="btn btn-small active">Grid</button>
+            <button id="view-list-btn" class="btn btn-small">List</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer-bar">
+        <strong>Notice:</strong> Glyph coverage and <code>GSUB/GPOS</code> metadata do <strong>not</strong> guarantee correct Persian shaping. Embedded license notices are <strong>not</strong> legal proof of commercial or redistribution rights.
+      </div>
+
+      <div id="catalog-meta" class="catalog-meta"></div>
+      <div id="font-grid" class="font-grid view-grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+  </main>
+
+  <!-- COMPARE -->
+  <main id="tab-compare" class="tab-panel">
+    <div class="compare-toolbar">
+      <h2>Side-by-Side Font Comparison (up to 4)</h2>
+      <button id="compare-clear-btn" class="btn btn-secondary">Clear All</button>
+    </div>
+    <p class="hint">Uses your active sample text, direction, surface, size, and line height from Catalog.</p>
+    <div id="compare-grid" class="compare-grid"></div>
+  </main>
+
+  <!-- BRAND LAB -->
+  <main id="tab-brands" class="tab-panel">
+    <div class="brand-lab-header">
+      <div id="brand-tabs" class="brand-tabs"></div>
+      <div class="inline-row wrap">
+        <button id="brand-new-btn" class="btn btn-primary btn-small">+ New Brand</button>
+        <button id="brand-dup-btn" class="btn btn-secondary btn-small">Duplicate</button>
+        <button id="brand-import-btn" class="btn btn-secondary btn-small">Import JSON</button>
+        <input id="brand-import-input" type="file" accept=".json,application/json" class="hidden" />
+        <button id="brand-delete-btn" class="btn btn-danger btn-small">Delete</button>
+        <button id="brand-save-btn" class="btn btn-primary btn-small">Save Changes</button>
+      </div>
+    </div>
+    <div id="brand-lab-body" class="brand-lab-body"></div>
+  </main>
+
+  <!-- IMPORT / SCAN -->
+  <main id="tab-import" class="tab-panel">
+    <div class="import-grid">
+      <div class="role-card">
+        <h2 style="margin-top:0;">Import Local Font Files</h2>
+        <p class="hint">Files are validated by extension (<code>.ttf</code>, <code>.otf</code>, <code>.woff</code>, <code>.woff2</code>) and binary magic bytes (max 20 MB each), then saved locally inside <code>data/user-fonts/</code>. Nothing leaves your machine.</p>
+        <div class="dropzone" id="dropzone">
+          <p><strong>Select or drop font files here</strong></p>
+          <input id="import-file-input" type="file" accept=".ttf,.otf,.woff,.woff2" multiple />
+        </div>
+        <div id="import-log" class="log-box"></div>
+      </div>
+
+      <div class="role-card">
+        <h2 style="margin-top:0;">Scan Font Library with FontTools</h2>
+        <p class="hint">Runs <code>scripts/inventory.py</code> locally to extract family, weights, variable axes, Persian/Arabic/Latin coverage, <code>GSUB/GPOS</code> features, SHA-256 duplicates, and license metadata from <code>data/user-fonts/</code> and <code>sample-fonts/</code>.</p>
+        <button id="scan-btn" class="btn btn-primary">Run Local Font Scan</button>
+        <div id="scan-log" class="log-box"></div>
+        <hr class="sep" />
+        <h3>Need Verified Sample Fonts?</h3>
+        <p class="hint">See <code>sample-fonts/README.md</code> for official upstream repositories of SIL OFL Persian and Latin families (Vazirmatn, Estedad, Sahel, Noto Sans Arabic, Inter, Space Grotesk, Bodoni Moda, JetBrains Mono).</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- REPORTS -->
+  <main id="tab-reports" class="tab-panel">
+    <div id="reports-container" class="reports-container">No scan report yet. Import fonts and run a scan.</div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

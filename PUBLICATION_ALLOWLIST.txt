@@ -1,0 +1,35 @@
+# Strict publication allowlist for codenomad-font-studio v0.1.0
+# Every file intended for the public GitHub repository must be listed explicitly here.
+.gitignore
+.github/workflows/ci.yml
+LICENSE
+PUBLICATION_ALLOWLIST.txt
+CHANGELOG.md
+CONTRIBUTING.md
+SECURITY.md
+THIRD_PARTY_NOTICES.md
+README.md
+README.fa.md
+package.json
+pyproject.toml
+requirements.txt
+app/index.html
+app/styles.css
+app/app.js
+scripts/server.mjs
+scripts/inventory.py
+scripts/run-inventory.mjs
+scripts/privacy-audit.mjs
+tests/smoke-test.mjs
+examples/demo-brands.json
+examples/remotion-export-sample.json
+sample-fonts/README.md
+docs/INSTALLATION.md
+docs/USER_GUIDE.md
+docs/ARCHITECTURE.md
+docs/FONT_LICENSING.md
+docs/REMOTION_INTEGRATION.md
+docs/ML_ROADMAP.md
+docs/RELEASE_NOTES_v0.1.0.md
+docs/screenshots/catalog-onboarding.png
+docs/screenshots/brand-lab-rtl.png

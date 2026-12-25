@@ -1,0 +1,2 @@
+# FontTools with WOFF/WOFF2 support (includes Brotli and Zopfli)
+fonttools[woff]>=4.50.0,<5.0.0
